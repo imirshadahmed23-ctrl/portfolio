@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ATMEZ AI Solutions — Portfolio (Sayyed Rahemat Ali)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-start: #0a1a3a;
+      --bg-end: #0f274f;
+      --text: #ffffff;
+      --muted: #b8c4e6;
+      --accent: #30c0c7;
+      --accent-dim: #1e9fa7;
+      --card: rgba(255,255,255,0.06);
+      --border: rgba(255,255,255,0.12);
+      --shadow: 0 10px 30px rgba(0,0,0,0.35);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(160deg, var(--bg-start), var(--bg-end));
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Header Navigation */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: rgba(10, 26, 58, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+      padding: 16px 0;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-text {
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .cta-btn {
+      background: var(--accent);
+      color: #0a1a3a;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(48, 192, 199, 0.4);
+    }
+
+    /* Main Content */
+    .main-content {
+      margin-top: 80px;
+      padding: 40px 24px;
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: 0 auto 60px;
+      padding: 40px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInUp 0.8s forwards;
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .page:nth-child(2) { animation-delay: 0.1s; }
+    .page:nth-child(3) { animation-delay: 0.2s; }
+    .page:nth-child(4) { animation-delay: 0.3s; }
+    .page:nth-child(5) { animation-delay: 0.4s; }
+
+    .hero {
+      text-align: center;
+      padding: 60px 0 40px;
+    }
+
+    h1 {
+      font-size: 32px;
+      margin: 20px 0 10px;
+      background: linear-gradient(135deg, #ffffff, #30c0c7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    h2 {
+      font-size: 24px;
+      margin: 24px 0 12px;
+      color: var(--accent);
+    }
+
+    h3 {
+      font-size: 18px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 18px;
+      margin-bottom: 24px;
+    }
+
+    .divider {
+      height: 2px;
+      background: linear-gradient(90deg, rgba(48,192,199,0.8), rgba(48,192,199,0.1));
+      border-radius: 2px;
+      margin: 16px 0 24px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(48, 192, 199, 0.2);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.03);
+      transition: all 0.3s;
+    }
+
+    .chip:hover {
+      background: rgba(48, 192, 199, 0.1);
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      padding: 16px;
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--accent);
+      font-weight: 600;
+      background: rgba(48, 192, 199, 0.1);
+    }
+
+    tr {
+      transition: background 0.3s;
+    }
+
+    tr:hover {
+      background: rgba(255,255,255,0.03);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .app-showcase {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 28px;
+      margin-top: 32px;
+    }
+
+    .app-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      transition: all 0.4s;
+    }
+
+    .app-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 36px rgba(48, 192, 199, 0.25);
+      border-color: var(--accent);
+    }
+
+    .mock {
+      background: linear-gradient(135deg, #1a2332, #0f1920);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 16px 0;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    }
+
+    .phone-mockup {
+      width: 180px;
+      height: 360px;
+      background: #000;
+      border-radius: 28px;
+      padding: 12px;
+      box-shadow: 0 0 0 8px #1a1a1a, 0 0 0 10px #333, 0 20px 50px rgba(0,0,0,0.5);
+      position: relative;
+      z-index: 2;
+    }
+
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      position: relative;
+    }
+
+    .phone-notch {
+      width: 60px;
+      height: 20px;
+      background: #000;
+      border-radius: 0 0 12px 12px;
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+    }
+
+    .screen-content {
+      padding: 30px 16px 16px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* App-specific backgrounds */
+    .alphabet-screen { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+    .numbers-screen { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+    .arabic-screen { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+    .story-screen { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+    .news-screen { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+    .pdf-screen { background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); }
+
+    /* UI Elements */
+    .app-header {
+      background: rgba(255,255,255,0.95);
+      padding: 12px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .app-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #333;
+      text-align: center;
+    }
+
+    .content-card {
+      background: rgba(255,255,255,0.95);
+      padding: 16px;
+      border-radius: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .letter-display {
+      font-size: 72px;
+      font-weight: 900;
+      color: #667eea;
+      text-align: center;
+      line-height: 1;
+    }
+
+    .number-display {
+      font-size: 64px;
+      font-weight: 900;
+      color: #f5576c;
+      text-align: center;
+    }
+
+    .arabic-letter {
+      font-size: 68px;
+      font-weight: 700;
+      color: #00f2fe;
+      font-family: 'Arial', sans-serif;
+    }
+
+    .story-book {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .book-text {
+      font-size: 11px;
+      line-height: 1.5;
+      color: #333;
+    }
+
+    .book-image {
+      width: 100%;
+      height: 80px;
+      background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+
+    .news-card {
+      background: white;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+
+    .news-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 4px;
+    }
+
+    .news-meta {
+      font-size: 9px;
+      color: #999;
+    }
+
+    .pdf-viewer {
+      background: white;
+      width: 100%;
+      height: 100%;
+      padding: 12px;
+      font-size: 9px;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    .pdf-line {
+      height: 8px;
+      background: #e0e0e0;
+      margin-bottom: 6px;
+      border-radius: 2px;
+    }
+
+    .pdf-line:nth-child(3) { width: 90%; }
+    .pdf-line:nth-child(5) { width: 85%; }
+
+    .button-row {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .app-button {
+      flex: 1;
+      background: rgba(255,255,255,0.95);
+      padding: 10px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: #667eea;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    /* Web Dashboard Mockups */
+    .web-mockup {
+      width: 100%;
+      height: 100%;
+      background: #f5f7fa;
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .dashboard-header {
+      background: white;
+      padding: 12px 16px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .dashboard-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #333;
+    }
+
+    .dashboard-search {
+      background: #f5f7fa;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      color: #999;
+    }
+
+    .dashboard-content {
+      flex: 1;
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-card {
+      background: white;
+      padding: 12px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .card-label {
+      font-size: 10px;
+      color: #999;
+      margin-bottom: 4px;
+    }
+
+    .card-value {
+      font-size: 18px;
+      font-weight: 700;
+      color: #30c0c7;
+    }
+
+    .table-row {
+      background: white;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .row-text {
+      font-size: 11px;
+      color: #333;
+      margin-bottom: 4px;
+    }
+
+    .row-meta {
+      font-size: 9px;
+      color: #999;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      color: #cfe8ff;
+      background: rgba(48,192,199,0.2);
+      border: 1px solid rgba(48,192,199,0.6);
+      padding: 5px 12px;
+      border-radius: 20px;
+      margin-top: 8px;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin-top: 16px;
+    }
+
+    .feature-list li {
+      padding: 8px 0;
+      padding-left: 24px;
+      position: relative;
+    }
+
+    .feature-list li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    /* Share Section */
+    .share-section {
+      background: rgba(48, 192, 199, 0.1);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      margin-top: 32px;
+    }
+
+    .share-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .share-btn {
+      background: var(--accent);
+      color: #0a1a3a;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 14px;
+    }
+
+    .share-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(48, 192, 199, 0.4);
+    }
+
+    .share-btn.secondary {
+      background: rgba(255,255,255,0.1);
+      color: var(--text);
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 40px 24px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    .contact-info {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .contact-info a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .contact-info a:hover {
+      color: #4fe7ef;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .page {
+        padding: 24px;
+      }
+
+      h1 {
+        font-size: 26px;
+      }
+
+      h2 {
+        font-size: 20px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Print Styles */
+    @media print {
+      .header, .share-section, .nav-links {
+        display: none !important;
+      }
+
+      body {
+        background: white !important;
+        color: #000 !important;
+      }
+
+      .page {
+        box-shadow: none !important;
+        page-break-after: always;
+        margin-bottom: 0;
+        padding: 30px;
+        background: white !important;
+        border: none !important;
+        break-inside: avoid;
+      }
+
+      .page:last-child {
+        page-break-after: auto;
+      }
+
+      h1, h2, h3 {
+        color: #0a1a3a !important;
+        -webkit-text-fill-color: #0a1a3a !important;
+      }
+
+      .card {
+        background: #f8f9fa !important;
+        border: 1px solid #dee2e6 !important;
+        break-inside: avoid;
+      }
+
+      .chip {
+        border: 1px solid #0a1a3a !important;
+        color: #0a1a3a !important;
+        background: #e9ecef !important;
+      }
+
+      .mock {
+        background: #f8f9fa !important;
+        border: 1px solid #dee2e6 !important;
+      }
+
+      .divider {
+        background: linear-gradient(90deg, #30c0c7, #e9ecef) !important;
+      }
+
+      th {
+        background: #e9ecef !important;
+        color: #0a1a3a !important;
+      }
+
+      td {
+        color: #212529 !important;
+      }
+
+      .tag {
+        background: #e9ecef !important;
+        border: 1px solid #0a1a3a !important;
+        color: #0a1a3a !important;
+      }
+
+      .feature-list li {
+        color: #212529 !important;
+      }
+
+      .feature-list li::before {
+        color: #30c0c7 !important;
+      }
+
+      .subtitle, .muted {
+        color: #495057 !important;
+      }
+
+      .footer {
+        page-break-before: avoid;
+        padding: 20px;
+        border-top: 1px solid #dee2e6 !important;
+        color: #495057 !important;
+      }
+
+      .contact-info a {
+        color: #0a1a3a !important;
+      }
+
+      .app-showcase, .grid {
+        break-inside: avoid;
+      }
+
+      .app-card {
+        background: #f8f9fa !important;
+        border: 1px solid #dee2e6 !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fixed Header -->
+  <header class="header">
+    <div class="nav-container">
+      <div class="logo-section">
+        <div class="brand-text">ATMEZ AI SOLUTIONS</div>
+      </div>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#apps">Apps</a>
+        <a href="#tech">Tech Stack</a>
+        <a href="#web">Web Apps</a>
+        <a href="#contact" class="cta-btn">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <div class="main-content">
+
+    <!-- Page 1: Introduction -->
+    <section class="page" id="about">
+      <div class="hero">
+        <h1>ATMEZ AI SOLUTIONS PVT LTD</h1>
+        <p class="subtitle">Sayyed Rahemat Ali — Flutter Developer</p>
+      </div>
+
+      <h2>About Me</h2>
+      <div class="divider"></div>
+      <div class="card">
+        <ul class="feature-list">
+          <li>3+ years of experience in Flutter mobile & cross-platform development</li>
+          <li>Specialized in Kids Educational Apps, AI-powered apps, Productivity & Utility apps</li>
+          <li>Strong experience in animations, gamification, subscriptions, backend & publishing</li>
+        </ul>
+      </div>
+
+      <h2>Core Skills</h2>
+      <div class="divider"></div>
+      <div class="chips">
+        <span class="chip">Flutter</span>
+        <span class="chip">Dart</span>
+        <span class="chip">Bloc</span>
+        <span class="chip">Provider</span>
+        <span class="chip">Riverpod</span>
+        <span class="chip">Firebase</span>
+        <span class="chip">Supabase</span>
+        <span class="chip">REST APIs</span>
+        <span class="chip">WebSockets</span>
+        <span class="chip">OpenAI</span>
+        <span class="chip">Gemini AI</span>
+        <span class="chip">Local AI Models</span>
+        <span class="chip">Google Play Store</span>
+        <span class="chip">Apple App Store</span>
+      </div>
+    </section>
+
+    <!-- Page 2: Mobile App Work Samples -->
+    <section class="page" id="apps">
+      <h1>📱 Mobile App Work Samples</h1>
+      <div class="divider"></div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>App Name</th>
+            <th>Category</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Kids Alphabet Tracing & Phonics</td>
+            <td>Educational</td>
+            <td>A–Z tracing with phonics, speech recognition & reward badges</td>
+          </tr>
+          <tr>
+            <td>Kids Numbers Learning Game</td>
+            <td>Educational</td>
+            <td>1–100 counting, tracing & mini puzzle quizzes</td>
+          </tr>
+          <tr>
+            <td>Arabic Alphabet Learning App</td>
+            <td>Educational</td>
+            <td>Learn Arabic tracing with sound effects & voice guidance</td>
+          </tr>
+          <tr>
+            <td>Story Reading App for Kids</td>
+            <td>Education / Audio</td>
+            <td>Interactive stories with auto-read, voice animations & bedtime mode</td>
+          </tr>
+          <tr>
+            <td>Flipboard-Style News App</td>
+            <td>News</td>
+            <td>Latest trending articles using Grok + GNews + NewsAPI</td>
+          </tr>
+          <tr>
+            <td>PDF & AI Reader App</td>
+            <td>Utility</td>
+            <td>Offline PDF annotator + on-device AI question-answer support</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="app-showcase">
+        <div class="app-card">
+          <h3>Kids Alphabet Tracing & Phonics</h3>
+          <div class="mock">
+            <div class="phone-mockup">
+              <div class="phone-notch"></div>
+              <div class="phone-screen alphabet-screen">
+                <div class="screen-content">
+                  <div class="app-header">
+                    <div class="app-title">🔤 ABC Learning</div>
+                  </div>
+                  <div class="content-card">
+                    <div class="letter-display">A</div>
+                  </div>
+                  <div class="button-row">
+                    <div class="app-button">🔊 Sound</div>
+                    <div class="app-button">✍️ Trace</div>
+                    <div class="app-button">⭐ Badges</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span class="tag">Educational</span>
+          <ul class="feature-list">
+            <li>A-Z letter tracing with animations</li>
+            <li>Phonics audio & speech recognition</li>
+            <li>Reward badges & progress tracking</li>
+          </ul>
+          <p style="margin-top:12px; color: var(--muted);"><strong>Tech:</strong> Flutter, Firebase ML</p>
+        </div>
+
+        <div class="app-card">
+          <h3>Kids Numbers Learning Game</h3>
+          <div class="mock">
+            <div class="phone-mockup">
+              <div class="phone-notch"></div>
+              <div class="phone-screen numbers-screen">
+                <div class="screen-content">
+                  <div class="app-header">
+                    <div class="app-title">🔢 Number Fun</div>
+                  </div>
+                  <div class="content-card">
+                    <div class="number-display">123</div>
+                  </div>
+                  <div class="button-row">
+                    <div class="app-button">✍️ Write</div>
+                    <div class="app-button">🎮 Quiz</div>
+                    <div class="app-button">🏆 Score</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span class="tag">Educational</span>
+          <ul class="feature-list">
+            <li>1-100 counting with interactive UI</li>
+            <li>Number tracing & writing practice</li>
+            <li>Mini puzzle quizzes for engagement</li>
+          </ul>
+          <p style="margin-top:12px; color: var(--muted);"><strong>Tech:</strong> Flutter, Riverpod</p>
+        </div>
+
+        <div class="app-card">
+          <h3>Arabic Alphabet Learning App</h3>
+          <div class="mock">
+            <div class="phone-mockup">
+              <div class="phone-notch"></div>
+              <div class="phone-screen arabic-screen">
+                <div class="screen-content">
+                  <div class="app-header">
+                    <div class="app-title">🕌 Arabic Letters</div>
+                  </div>
+                  <div class="content-card">
+                    <div class="arabic-letter">ا ب ت</div>
+                  </div>
+                  <div class="button-row">
+                    <div class="app-button">🔊 Listen</div>
+                    <div class="app-button">✍️ Practice</div>
+                    <div class="app-button">⭐ Learn</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span class="tag">Educational</span>
+          <ul class="feature-list">
+            <li>Arabic letter tracing with guidance</li>
+            <li>Native sound effects & pronunciations</li>
+            <li>Voice guidance for proper learning</li>
+          </ul>
+          <p style="margin-top:12px; color: var(--muted);"><strong>Tech:</strong> Flutter, TTS</p>
+        </div>
+
+        <div class="app-card">
+          <h3>Story Reading App for Kids</h3>
+          <div class="mock">
+            <div class="phone-mockup">
+              <div class="phone-notch"></div>
+              <div class="phone-screen story-screen">
+                <div class="screen-content">
+                  <div class="app-header">
+                    <div class="app-title">📚 Story Time</div>
+                  </div>
+                  <div class="content-card">
+                    <div class="story-book">
+                      <div class="book-image"></div>
+                      <div class="book-text">
+                        Once upon a time in a magical forest, there lived a curious little rabbit...
+                      </div>
+                    </div>
+                  </div>
+                  <div class="button-row">
+                    <div class="app-button">▶️ Read</div>
+                    <div class="app-button">🌙 Night</div>
+                    <div class="app-button">⏭️ Next</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span class="tag">Education / Audio</span>
+          <ul class="feature-list">
+            <li>Interactive stories with animations</li>
+            <li>Auto-read with voice synchronization</li>
+            <li>Bedtime mode with soothing UI</li>
+          </ul>
+          <p style="margin-top:12px; color: var(--muted);"><strong>Tech:</strong> Flutter, Bloc</p>
+        </div>
+
+        <div class="app-card">
+          <h3>Flipboard-Style News App</h3>
+          <div class="mock">
+            <div class="phone-mockup">
+              <div class="phone-notch"></div>
+              <div class="phone-screen news-screen">
+                <div class="screen-content">
+                  <div class="app-header">
+                    <div class="app-title">📰 Daily News</div>
+                  </div>
+                  <div class="news-card">
+                    <div class="news-title">Breaking: Tech Innovation Summit 2024</div>
+                    <div class="news-meta">Tech • 2 hours ago</div>
+                  </div>
+                  <div class="news-card">
+                    <div class="news-title">AI Advances in Healthcare Industry</div>
+                    <div class="news-meta">Health • 5 hours ago</div>
+                  </div>
+                  <div class="button-row">
+                    <div class="app-button">🔄 Refresh</div>
+                    <div class="app-button">⚙️ Filter</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span class="tag">News</span>
+          <ul class="feature-list">
+            <li>Trending articles from multiple APIs</li>
+            <li>Grok + GNews + NewsAPI integration</li>
+            <li>Personalized feed with preferences</li>
+          </ul>
+          <p style="margin-top:12px; color: var(--muted);"><strong>Tech:</strong> Flutter, Provider</p>
+        </div>
+
+        <div class="app-card">
+          <h3>PDF & AI Reader App</h3>
+          <div class="mock">
+            <div class="phone-mockup">
+              <div class="phone-notch"></div>
+              <div class="phone-screen pdf-screen">
+                <div class="screen-content">
+                  <div class="app-header">
+                    <div class="app-title">📄 Smart PDF Reader</div>
+                  </div>
+                  <div class="content-card">
+                    <div class="pdf-viewer">
+                      <div class="pdf-line"></div>
+                      <div class="pdf-line"></div>
+                      <div class="pdf-line"></div>
+                      <div class="pdf-line"></div>
+                      <div class="pdf-line"></div>
+                    </div>
+                  </div>
+                  <div class="button-row">
+                    <div class="app-button">✏️ Note</div>
+                    <div class="app-button">🤖 Ask AI</div>
+                    <div class="app-button">🔍 Search</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span class="tag">Utility</span>
+          <ul class="feature-list">
+            <li>Offline PDF annotation tools</li>
+            <li>On-device AI for Q&A support</li>
+            <li>Smart text extraction & search</li>
+          </ul>
+          <p style="margin-top:12px; color: var(--muted);"><strong>Tech:</strong> Flutter, Local LLM</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 3: Tech Stack & Capabilities -->
+    <section class="page" id="tech">
+      <h1>💡 Tech Stack & Capabilities</h1>
+      <div class="divider"></div>
+
+      <div class="grid">
+        <div class="card">
+          <h2>Mobile Application Expertise</h2>
+          <ul class="feature-list">
+            <li>Flutter for iOS + Android development</li>
+            <li>Real-time sync with Firebase / Supabase</li>
+            <li>Backend API integration (REST / GraphQL)</li>
+            <li>Push notifications, analytics & crash reporting</li>
+            <li>Gamification — streaks, badges, leaderboards</li>
+            <li>In-app purchases & subscriptions (Google + Apple)</li>
+            <li>Weekly builds for QA (TestFlight / Internal testing)</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>Professional Commitment</h2>
+          <ul class="feature-list">
+            <li>Full source code delivery & documentation</li>
+            <li>100% client ownership after project completion</li>
+            <li>End-to-end publishing to Google Play & Apple App Store</li>
+            <li>Post-launch support & maintenance</li>
+            <li>Regular updates & bug fixes</li>
+            <li>Performance optimization & testing</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 4: Web Applications -->
+    <section class="page" id="web">
+      <h1>🌐 Web Application / Admin Dashboard</h1>
+      <div class="divider"></div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Web Application</th>
+            <th>Purpose</th>
+            <th>Stack</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Kids Learning Content Dashboard</td>
+            <td>Manage lessons, quizzes & rewards</td>
+            <td>Flutter Web / Firebase</td>
+          </tr>
+          <tr>
+            <td>News Aggregation Dashboard</td>
+            <td>Approve trending news articles</td>
+            <td>React / Supabase</td>
+          </tr>
+          <tr>
+            <td>PDF AI Annotation Web Panel</td>
+            <td>Upload files, assign users & track usage</td>
+            <td>Flutter Web + Supabase Auth</td>
+          </tr>
+          <tr>
+            <td>Admin Panel for Ramadan Timings App</td>
+            <td>Manage location-based schedules</td>
+            <td>Laravel / MySQL / Firebase</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="grid" style="margin-top: 32px;">
+        <div class="app-card">
+          <h3>Kids Learning Content Dashboard</h3>
+          <div class="mock">
+            <div class="web-mockup">
+              <div class="dashboard-header">
+                <div class="dashboard-title">📚 Learning Dashboard</div>
+                <div class="dashboard-search">🔍 Search lessons...</div>
+              </div>
+              <div class="dashboard-content">
+                <div class="dashboard-card">
+                  <div class="card-label">Total Lessons</div>
+                  <div class="card-value">248</div>
+                </div>
+                <div class="dashboard-card">
+                  <div class="card-label">Active Students</div>
+                  <div class="card-value">1,542</div>
+                </div>
+                <div class="dashboard-card">
+                  <div class="card-label">Quizzes Created</div>
+                  <div class="card-value">87</div>
+                </div>
+                <div class="dashboard-card">
+                  <div class="card-label">Rewards Given</div>
+                  <div class="card-value">3,219</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p style="color: var(--muted); margin-top: 12px;">
+            Comprehensive admin panel to manage educational content, track student progress, and customize learning paths.
+          </p>
+        </div>
+
+        <div class="app-card">
+          <h3>News Aggregation Dashboard</h3>
+          <div class="mock">
+            <div class="web-mockup">
+              <div class="dashboard-header">
+                <div class="dashboard-title">📰 News Curator</div>
+                <div class="dashboard-search">🔍 Filter articles...</div>
+              </div>
+              <div style="flex: 1; display: flex; flex-direction: column; gap: 8px;">
+                <div class="table-row">
+                  <div class="row-text">Tech Innovation Summit 2024 - Breaking News</div>
+                  <div class="row-meta">Technology • 12,345 views • Pending Approval</div>
+                </div>
+                <div class="table-row">
+                  <div class="row-text">AI Advances Transform Healthcare Industry</div>
+                  <div class="row-meta">Health • 8,721 views • Approved</div>
+                </div>
+                <div class="table-row">
+                  <div class="row-text">Global Climate Summit Reaches Agreement</div>
+                  <div class="row-meta">Environment • 15,432 views • Approved</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p style="color: var(--muted); margin-top: 12px;">
+            Curate and approve trending news articles from multiple sources with AI-powered content filtering.
+          </p>
+        </div>
+
+        <div class="app-card">
+          <h3>PDF AI Annotation Web Panel</h3>
+          <div class="mock">
+            <div class="web-mockup">
+              <div class="dashboard-header">
+                <div class="dashboard-title">📄 PDF Manager</div>
+                <div class="dashboard-search">🔍 Search documents...</div>
+              </div>
+              <div class="dashboard-content">
+                <div class="dashboard-card">
+                  <div class="card-label">Total Documents</div>
+                  <div class="card-value">1,247</div>
+                </div>
+                <div class="dashboard-card">
+                  <div class="card-label">Annotations</div>
+                  <div class="card-value">4,892</div>
+                </div>
+                <div class="dashboard-card">
+                  <div class="card-label">Active Users</div>
+                  <div class="card-value">156</div>
+                </div>
+                <div class="dashboard-card">
+                  <div class="card-label">AI Queries</div>
+                  <div class="card-value">2,341</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p style="color: var(--muted); margin-top: 12px;">
+            Enterprise-grade document management with AI-powered annotations and user access control.
+          </p>
+        </div>
+
+        <div class="app-card">
+          <h3>Ramadan Timings Admin Panel</h3>
+          <div class="mock">
+            <div class="web-mockup">
+              <div class="dashboard-header">
+                <div class="dashboard-title">🌙 Prayer Times Manager</div>
+                <div class="dashboard-search">🔍 Search locations...</div>
+              </div>
+              <div style="flex: 1; display: flex; flex-direction: column; gap: 8px;">
+                <div class="table-row">
+                  <div class="row-text">Mumbai, Maharashtra - Prayer Schedule</div>
+                  <div class="row-meta">Fajr: 5:42 AM • Maghrib: 6:15 PM • Auto-Updated</div>
+                </div>
+                <div class="table-row">
+                  <div class="row-text">Delhi, Delhi - Prayer Schedule</div>
+                  <div class="row-meta">Fajr: 5:28 AM • Maghrib: 5:47 PM • Auto-Updated</div>
+                </div>
+                <div class="table-row">
+                  <div class="row-text">Bangalore, Karnataka - Prayer Schedule</div>
+                  <div class="row-meta">Fajr: 5:35 AM • Maghrib: 6:08 PM • Auto-Updated</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p style="color: var(--muted); margin-top: 12px;">
+            Manage prayer schedules and Ramadan timings for multiple locations with automated updates.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 5: Final Notes -->
+    <section class="page" id="contact">
+      <h1>✔ Why Choose ATMEZ AI Solutions</h1>
+      <div class="divider"></div>
+
+      <div class="grid">
+        <div class="card">
+          <h2>Why Clients Choose Us</h2>
+          <ul class="feature-list">
+            <li>Fast delivery & strong communication</li>
+            <li>Pixel-perfect UI / UX for kids & adults</li>
+            <li>Tested across 20+ devices & screen sizes</li>
+            <li>Secure backend & optimized code</li>
+            <li>Dedicated support throughout development</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>Our Commitment</h2>
+          <p style="color: var(--muted); margin-top: 16px; font-size: 15px; line-height: 1.7;">
+            "Full source code, documentation & publishing support included — 100% ownership for the client."
+          </p>
+          <h2 style="margin-top: 24px;">Availability</h2>
+          <ul class="feature-list">
+            <li>Full-time availability</li>
+            <li>Weekly builds & updates</li>
+            <li>Long-term support available</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Share Section -->
+      <div class="share-section">
+        <h2>Share This Portfolio</h2>
+        <p style="color: var(--muted); margin-top: 8px;">
+          Copy the link below or download as PDF to share with clients
+        </p>
+        <div class="share-buttons">
+          <button class="share-btn" onclick="copyLink()">📋 Copy Link</button>
+          <button class="share-btn secondary" onclick="downloadPDF()">📥 Download PDF</button>
+          <button class="share-btn secondary" onclick="shareEmail()">✉️ Share via Email</button>
+        </div>
+        <p id="copyMessage" style="color: var(--accent); margin-top: 12px; display: none;">
+          ✓ Link copied to clipboard!
+        </p>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2024 ATMEZ AI Solutions Pvt Ltd. All rights reserved.</p>
+    <div class="contact-info">
+      <a href="mailto:info@atmez.ai">📧 info@atmez.ai</a>
+      <a href="tel:+917993050030">📞 +91 79930 50030</a>
+      <a href="#">🔗 LinkedIn</a>
+      <a href="#">💼 Portfolio</a>
+    </div>
+  </footer>
+
+  <script>
+    function copyLink() {
+      const url = window.location.href;
+      navigator.clipboard.writeText(url).then(() => {
+        const msg = document.getElementById('copyMessage');
+        msg.style.display = 'block';
+        setTimeout(() => {
+          msg.style.display = 'none';
+        }, 3000);
+      });
+    }
+
+    function downloadPDF() {
+      // Trigger browser print dialog which can save as PDF
+      window.print();
+    }
+
+    function shareEmail() {
+      const subject = 'ATMEZ AI Solutions - Flutter Developer Portfolio';
+      const body = 'Check out my portfolio: ' + window.location.href;
+      window.location.href = 'mailto:?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    }
+
+    // Smooth scroll for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
